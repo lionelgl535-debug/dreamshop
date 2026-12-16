@@ -1,0 +1,158 @@
+.contact-page {
+  --contact-ink: #0a132b;
+  --contact-rule: #cdd7e6;
+  background: #f5f7fb;
+  color: var(--contact-ink);
+}
+
+.contact-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: var(--header-height);
+  background: radial-gradient(ellipse at 72% 20%, #31486b 0%, #121f37 46%, var(--navy) 76%);
+  color: #fbfcff;
+}
+.contact-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.8rem, 6vw, 6rem);
+  padding-block: clamp(2.5rem, 5.2vw, 5.5rem) clamp(4.2rem, 7.8vw, 7rem);
+}
+.contact-hero-copy { z-index: 1; }
+.contact-hero h1 {
+  margin: 0 0 .7rem;
+  font: 500 clamp(4.5rem, 10.4vw, 10rem)/.88 Baskerville, "Iowan Old Style", Georgia, serif;
+  letter-spacing: -.07em;
+}
+.contact-hero p { max-width: 28ch; margin: 0 0 1.45rem; color: #d5e0f0; font-size: clamp(1.05rem, 1.8vw, 1.3rem); line-height: 1.5; }
+.contact-hero a:focus-visible { outline-color: #c3dcff; }
+.contact-hero-visual {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.71;
+  background: #1d324d;
+  clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+}
+.contact-hero-visual img { width: 100%; height: 100%; object-fit: cover; object-position: 65% 54%; }
+.contact-hero-visual::before, .contact-hero-visual::after { position: absolute; content: ""; pointer-events: none; }
+.contact-hero-visual::before {
+  z-index: 1;
+  inset: 5% 5%;
+  border: 1px solid #e0ecff52;
+  transform: skewX(-12deg);
+}
+.contact-hero-visual::after {
+  inset: 0;
+  background: linear-gradient(123deg, transparent 34%, #d5e7ff4a 49%, transparent 64%);
+  opacity: 0;
+}
+
+.contact-content {
+  position: relative;
+  z-index: 1;
+  margin-top: -2.35rem;
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+.contact-content > section:first-child {
+  padding: clamp(1.15rem, 3.5vw, 3rem);
+  border: 1px solid #dce4f0;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 1rem 3rem #172b5110;
+}
+.contact-heading {
+  margin-bottom: clamp(1rem, 2.4vw, 1.75rem);
+  font-size: clamp(2.15rem, 4.6vw, 3.6rem);
+}
+.contact-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem;
+  font-style: normal;
+}
+.contact-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(.72rem, 1.9vw, 1.3rem);
+  padding: clamp(.95rem, 2.5vw, 1.65rem);
+  border: 1px solid #e1e8f2;
+  border-radius: .85rem;
+  background: linear-gradient(135deg, #f3f6fb, #fbfcff 72%);
+}
+.contact-card > div:last-child { display: grid; justify-items: start; gap: .52rem; min-width: 0; }
+.contact-card h3 { margin: 0 0 .1rem; color: #4c5d76; font-size: .94rem; font-weight: 650; }
+.contact-card a { font-size: clamp(1rem, 1.9vw, 1.26rem); font-weight: 660; overflow-wrap: anywhere; }
+.contact-card a:hover, .contact-card a:focus-visible { text-decoration: underline; text-underline-offset: .2rem; }
+.contact-card-icon, .contact-social-mark {
+  display: grid;
+  place-items: center;
+  width: clamp(2.45rem, 5vw, 3.65rem);
+  aspect-ratio: 1;
+  border: 1px solid var(--contact-rule);
+  border-radius: 50%;
+  color: var(--navy);
+  background: #fff;
+}
+.contact-card-icon svg, .contact-social-mark svg { width: 47%; height: 47%; }
+
+.contact-social { margin-top: clamp(2.6rem, 5vw, 4.6rem); }
+.contact-social-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; margin: 0; padding: 0; list-style: none; }
+.contact-social-link {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  gap: clamp(.65rem, 1.5vw, 1.15rem);
+  padding: clamp(.9rem, 2vw, 1.4rem);
+  border: 1px solid var(--contact-rule);
+  border-radius: .9rem;
+  background: linear-gradient(145deg, #fff 12%, #edf3fc);
+}
+.contact-social-mark { flex-shrink: 0; }
+.contact-social-mark .contact-filled-icon { fill: currentColor; stroke: none; }
+.contact-social-copy { display: grid; gap: .13rem; }
+.contact-social-copy strong { color: var(--navy); font-size: 1.1rem; }
+.contact-social-copy small { color: #4c5d76; font-size: .875rem; }
+.contact-social-link:is(:hover, :focus-visible) { border-color: #91a6c6; box-shadow: 0 .65rem 1.45rem #1c355b18; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact-hero h1, .contact-hero p, .contact-hero .button { animation: contact-arrival .78s cubic-bezier(.24,.65,.28,1) both; }
+  .contact-hero p { animation-delay: .12s; }
+  .contact-hero .button { animation-delay: .22s; }
+  .contact-hero-visual { animation: contact-picture-in 1s cubic-bezier(.23,.64,.22,1) both; }
+  .contact-hero-visual::after { animation: contact-light 1.2s .45s ease-out both; }
+  .contact-ready [data-contact-reveal]:not([data-contact-visible], :focus-within) { opacity: 0; }
+  [data-contact-visible] { animation: contact-arrival .7s cubic-bezier(.24,.65,.28,1) both; }
+  [data-contact-visible]:nth-child(2) { animation-delay: .09s; }
+  [data-contact-visible]:nth-child(3) { animation-delay: .17s; }
+  [data-contact-reveal]:focus-within { animation: none; }
+  .contact-social-link, .contact-social-mark { transition: transform .23s ease, border-color .23s ease, box-shadow .23s ease; }
+  .contact-social-link:is(:hover, :focus-visible) { transform: translateY(-.2rem); }
+  .contact-social-link:is(:hover, :focus-visible) .contact-social-mark { transform: rotate(-7deg) scale(1.07); }
+}
+
+@keyframes contact-arrival {
+  0% { opacity: 0; transform: translateY(1.5rem); }
+  77% { opacity: 1; transform: translateY(-.12rem); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes contact-picture-in {
+  from { opacity: 0; transform: translateX(1.3rem) scale(1.045); clip-path: polygon(22% 0, 100% 0, 90% 100%, 12% 100%); }
+}
+@keyframes contact-light {
+  0% { opacity: 0; transform: translateX(-48%); }
+  26% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(48%); }
+}
+
+@media (max-width: 750px) {
+  .contact-page:not(.page-menu-ready) .contact-hero { padding-top: 0; }
+  .contact-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; padding-block: 2.2rem 3.7rem; }
+  .contact-hero h1 { font-size: clamp(4rem, 15vw, 7rem); }
+  .contact-hero-visual { aspect-ratio: 2; }
+  .contact-content { margin-top: -1.85rem; }
+  .contact-options { grid-template-columns: minmax(0, 1fr); }
+  .contact-social-list { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+}

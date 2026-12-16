@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a132b">
+  <title>Gestion du catalogue — Dream Shop</title>
+  <link rel="icon" href="/assets/symbole-dream-shop.png" type="image/png">
+  <link rel="stylesheet" href="/gestion.css">
+  <script src="/gestion.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a href="/" aria-label="Dream Shop, accueil"><img src="/assets/logo-dream-shop-blanc.png" alt="Dream Shop" width="680" height="244"></a>
+      <a href="/#boutique">Voir la boutique</a>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="page-title">
+      <h1>Gestion du catalogue</h1>
+      <button class="button secondary" type="button" id="new-item">Nouvel article</button>
+    </div>
+    <div class="workspace">
+      <section class="panel directory" aria-labelledby="directory-title">
+        <h2 id="directory-title">Vos articles</h2>
+        <p class="inline-status" id="list-status" role="status">Chargement des articles…</p>
+        <ul class="article-list" id="article-list"></ul>
+      </section>
+      <section class="panel" aria-labelledby="form-title">
+        <h2 id="form-title" tabindex="-1">Ajouter un article</h2>
+        <form id="article-form">
+          <div class="form-grid">
+            <fieldset class="input-group">
+              <legend>Rayons</legend>
+              <div class="choices">
+                <label><input type="checkbox" name="audience" value="femme"> Femme</label>
+                <label><input type="checkbox" name="audience" value="homme"> Homme</label>
+                <label><input type="checkbox" name="audience" value="enfant"> Enfant</label>
+              </div>
+            </fieldset>
+            <label class="field">
+              <span>Nom de l’article</span>
+              <input name="name" type="text" maxlength="100" required>
+            </label>
+            <div class="pair">
+              <label class="field">
+                <span>Type</span>
+                <select name="type" required>
+                  <option value="">Choisir</option>
+                  <option value="vetements">Vêtements</option>
+                  <option value="chaussures">Chaussures</option>
+                  <option value="accessoires">Accessoires</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Prix en F CFA</span>
+                <input name="price" type="number" min="0" max="100000000" step="1" required inputmode="numeric">
+              </label>
+            </div>
+            <label class="field">
+              <span>Tailles</span>
+              <input name="sizes" type="text" required maxlength="930" aria-describedby="size-help" placeholder="S, M, L">
+              <small id="size-help">Séparez les tailles par des virgules. Pour un accessoire, indiquez « Taille unique ».</small>
+            </label>
+            <label class="field">
+              <span>Couleurs disponibles</span>
+              <input name="colors" type="text" maxlength="1230" aria-describedby="color-help" placeholder="Noir, Bleu nuit, Blanc">
+              <small id="color-help">Séparez les couleurs par des virgules.</small>
+            </label>
+            <label class="field">
+              <span>Description</span>
+              <textarea name="description" rows="3" maxlength="600"></textarea>
+            </label>
+          </div>
+          <div class="side">
+            <label class="field photo-field">
+              <span>Photo de l’article</span>
+              <span class="preview">
+                <img id="photo-preview" alt="Aperçu de la photo de l’article" hidden>
+                <span id="photo-empty">Aucune photo chargée</span>
+              </span>
+              <input name="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-help" required>
+              <small id="photo-help">JPG, PNG ou WebP · 5 Mo maximum</small>
+            </label>
+            <label class="field">
+              <span>Visibilité</span>
+              <select name="status">
+                <option value="published">Publié dans la boutique</option>
+                <option value="draft">Brouillon privé</option>
+              </select>
+            </label>
+            <section class="tryon-panel" aria-labelledby="tryon-title">
+              <h3 id="tryon-title">Visuel sur mannequin</h3>
+              <img id="tryon-preview" alt="Aperçu de l’article porté" hidden>
+              <p class="inline-status" id="tryon-status" role="status">La photo enregistrée servira de référence au mannequin.</p>
+              <div class="tryon-actions">
+                <button class="button secondary" type="button" id="tryon-retry" hidden>Générer le visuel</button>
+                <a href="/#runway" id="tryon-link" hidden>Voir dans le défilé</a>
+              </div>
+            </section>
+          </div>
+          <div class="form-footer">
+            <button class="button primary" type="submit">Enregistrer l’article</button>
+            <a href="/#boutique" id="view-item" hidden>Voir l’article</a>
+            <p class="inline-status" id="form-status" role="status"></p>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
